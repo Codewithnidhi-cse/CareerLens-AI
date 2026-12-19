@@ -1,3 +1,6 @@
+
+import os
+
 from account import router as account_router
 from admin import router as admin_router
 from fastapi import (
@@ -12,6 +15,8 @@ from fastapi import (
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.concurrency import run_in_threadpool
 from contextlib import asynccontextmanager
+from dotenv import load_dotenv
+from pathlib import Path
 
 from auth import get_current_user
 from analyzer import extract_pdf_text, analyze_resume
@@ -23,6 +28,8 @@ from database import (
     get_analysis,
     delete_analysis
 )
+
+load_dotenv(Path(__file__).with_name(".env"))
 
 
 @asynccontextmanager
@@ -40,12 +47,26 @@ app = FastAPI(
 
 app.include_router(admin_router)
 app.include_router(account_router)
+
+
+# Local and production frontend URLs
+allowed_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+]
+
+production_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("FRONTEND_URL", "").split(",")
+    if origin.strip()
+]
+
+allowed_origins.extend(production_origins)
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=False,
     allow_methods=["GET", "POST", "DELETE"],
     allow_headers=["Authorization", "Content-Type"]
