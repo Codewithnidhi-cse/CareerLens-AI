@@ -1,0 +1,283 @@
+
+.auth-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f5f7fc;
+  font-family: Inter, Arial, sans-serif;
+  color: #17233e;
+}
+
+.auth-layout * {
+  box-sizing: border-box;
+}
+
+.auth-intro {
+  background: linear-gradient(145deg, #eeecff, #e4edff);
+  padding: 65px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #635bdf;
+  margin-bottom: 45px;
+}
+
+.auth-intro h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.25;
+  letter-spacing: -2px;
+  margin: 0 0 24px;
+}
+
+.auth-intro p {
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 480px;
+}
+
+.auth-features {
+  margin-top: 30px;
+}
+
+.auth-features p {
+  color: #5149c6;
+  font-weight: 500;
+}
+
+.auth-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 38px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  box-shadow: 0 15px 45px #17233e0a;
+}
+
+.auth-tag {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #635bdf;
+  font-weight: 700;
+}
+
+.auth-card h2 {
+  font-size: 30px;
+  margin: 18px 0 10px;
+  letter-spacing: -1px;
+}
+
+.auth-subtitle {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.auth-card label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 20px 0 9px;
+}
+
+.auth-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #dbe1ea;
+  border-radius: 10px;
+  padding: 0 14px;
+  color: #64748b;
+}
+
+.auth-input:focus-within {
+  border-color: #635bdf;
+  box-shadow: 0 0 0 3px #eeecff;
+}
+
+.auth-input input {
+  width: 100%;
+  padding: 15px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  color: #17233e;
+  font-size: 14px;
+}
+
+.auth-input input:focus {
+  box-shadow: none;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 28px;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #635bdf;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-submit:hover {
+  background: #5048c8;
+}
+
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.auth-switch {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.auth-switch button {
+  background: none;
+  border: none;
+  color: #635bdf;
+  font-weight: 700;
+  margin-left: 5px;
+  cursor: pointer;
+}
+
+.auth-footer {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.auth-error,
+.auth-success {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.auth-error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.auth-success {
+  background: #e7f8ef;
+  color: #047857;
+}
+
+@media (max-width: 800px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-intro {
+    padding: 30px;
+  }
+
+  .auth-logo {
+    margin-bottom: 20px;
+  }
+
+  .auth-features {
+    display: none;
+  }
+
+  .auth-right {
+    padding: 20px;
+  }
+
+  .auth-card {
+    padding: 25px;
+  }
+}
+.google-login-btn {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #ffffff;
+  color: #17233e;
+  border: 1px solid #dce1ea;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 18px;
+}
+
+.google-login-btn:hover {
+  background: #f8f9ff;
+  border-color: #635bdf;
+}
+
+.google-login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.auth-divider span {
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.auth-divider p {
+  font-size: 10px;
+  font-weight: 600;
+  color: #94a3b8;
+  margin: 0;
+  white-space: nowrap;
+}
+.auth-privacy-link {
+  text-align: center;
+  margin-top: 22px;
+}
+
+.auth-privacy-link a {
+  color: #635bdf;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.auth-privacy-link a:hover {
+  color: #4338ca;
+  text-decoration: underline;
+}
