@@ -1,9 +1,10 @@
+
 fastapi
 uvicorn
 python-multipart
 pymupdf
-scikit-learn
-sentence-transformers
+fastembed
+numpy
 sqlalchemy
 python-dotenv
 reportlab

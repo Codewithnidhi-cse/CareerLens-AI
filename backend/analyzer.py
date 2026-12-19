@@ -1,16 +1,18 @@
 
-import fitz
-from functools import lru_cache
-from sentence_transformers import SentenceTransformer
-from sklearn.metrics.pairwise import cosine_similarity
+import pymupdf as fitz
+import numpy as np
 
+from functools import lru_cache
 from skills import extract_skills, categorize_skills
 
 
 @lru_cache(maxsize=1)
 def get_model():
-    return SentenceTransformer(
-        "all-MiniLM-L6-v2"
+    from fastembed import TextEmbedding
+
+    return TextEmbedding(
+        model_name="sentence-transformers/all-MiniLM-L6-v2",
+        threads=1
     )
 
 
@@ -28,17 +30,30 @@ def extract_pdf_text(file_bytes):
 
 
 def semantic_similarity(resume, job_description):
+
     model = get_model()
 
-    embeddings = model.encode([
-        resume,
-        job_description
-    ])
+    embeddings = list(
+        model.embed(
+            [resume, job_description],
+            batch_size=1
+        )
+    )
 
-    similarity = cosine_similarity(
-        [embeddings[0]],
-        [embeddings[1]]
-    )[0][0]
+    first = np.asarray(embeddings[0])
+    second = np.asarray(embeddings[1])
+
+    denominator = (
+        np.linalg.norm(first) *
+        np.linalg.norm(second)
+    )
+
+    if denominator == 0:
+        return 0.0
+
+    similarity = np.dot(
+        first, second
+    ) / denominator
 
     return round(
         max(0, min(1, float(similarity))) * 100,
