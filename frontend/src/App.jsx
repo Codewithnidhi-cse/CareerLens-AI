@@ -72,13 +72,57 @@ function Dashboard({ session }) {
     : navigation;
 
   const apiClient = useMemo(() => {
-    return axios.create({
-      baseURL: API,
-      headers: {
-        Authorization: `Bearer ${session.access_token}`
+  const client = axios.create({
+    baseURL: API,
+    headers: {
+      Authorization: `Bearer ${session.access_token}`
+    }
+  });
+
+  client.interceptors.request.use((config) => {
+    if (config.method === "get") {
+      config.timeout = 20000;
+    }
+    return config;
+  });
+
+  client.interceptors.response.use(
+    (response) => response,
+
+    async (error) => {
+      const config = error.config;
+      const status = error.response?.status;
+
+      const temporaryError =
+        !error.response ||
+        [502, 503, 504].includes(status);
+
+      if (
+        !config ||
+        config.method !== "get" ||
+        !temporaryError
+      ) {
+        return Promise.reject(error);
       }
-    });
-  }, [session.access_token]);
+
+      config.retryCount = config.retryCount || 0;
+
+      if (config.retryCount >= 5) {
+        return Promise.reject(error);
+      }
+
+      config.retryCount += 1;
+
+      await new Promise((resolve) =>
+        setTimeout(resolve, 5000)
+      );
+
+      return client(config);
+    }
+  );
+
+  return client;
+}, [session.access_token]);
 
   const showError = (err, fallback) => {
     const detail = err.response?.data?.detail;
@@ -89,14 +133,23 @@ function Dashboard({ session }) {
     );
   };
 
+  const [historyLoading, setHistoryLoading] = useState(true);
+
   const loadHistory = async () => {
-    try {
-      const response = await apiClient.get("/history");
-      setHistory(Array.isArray(response.data) ? response.data : []);
-    } catch (err) {
-      showError(err, "Unable to load analysis history.");
-    }
-  };
+  setHistoryLoading(true);
+
+  try {
+    const response = await apiClient.get("/history");
+
+    setHistory(
+      Array.isArray(response.data) ? response.data : []
+    );
+  } catch (err) {
+    showError(err, "Unable to load analysis history.");
+  } finally {
+    setHistoryLoading(false);
+  }
+};
 
   useEffect(() => {
     loadHistory();
@@ -470,7 +523,19 @@ function Dashboard({ session }) {
               <Sparkles size={17} /> New Analysis
             </button>
           </div>
+{historyLoading && (
+  <div className="server-loading" role="status">
+    <div className="server-spinner"></div>
 
+    <div>
+      <strong>Connecting to CareerLens AI...</strong>
+      <p>
+        Please wait. The server may take a minute
+        to start after inactivity.
+      </p>
+    </div>
+  </div>
+)}
           {error && (
             <div className="error">
               <AlertCircle size={20} /> {error}
