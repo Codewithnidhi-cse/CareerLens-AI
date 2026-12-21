@@ -53,6 +53,7 @@ app.include_router(account_router)
 allowed_origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173"
+    "https://careerlens-ai-tan.vercel.app"
 ]
 
 production_origins = [
